@@ -29,7 +29,7 @@ Jenkins stops subsequent normal stages when a command fails and reports success 
 
 ## GitHub Actions
 
-The private source repository includes a Node Check workflow. Pushes and pull requests targeting `main` run on Ubuntu with Node 24 and npm caching.
+This repository includes a Node Check workflow. Pushes and pull requests targeting `main` run on Ubuntu with Node 24 and npm caching.
 
 1. Check out the repository.
 2. Install dependencies with `npm ci`.

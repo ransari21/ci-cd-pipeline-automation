@@ -2,7 +2,7 @@
 
 **A Jenkins build dashboard that connects delivery automation with clear, actionable build monitoring.**
 
-Built by [Rayaan Ansari](https://github.com/ransari21). This portfolio case study presents the interface, architecture, engineering decisions, and validation. Application source is maintained in a private repository.
+Built by [Rayaan Ansari](https://github.com/ransari21). This portfolio case study presents the interface, architecture, engineering decisions, and validation. The application source, tests, and CI configuration are included in this repository.
 
 ![Dashboard overview](assets/screenshots/01-overview.png)
 
@@ -53,8 +53,38 @@ The dashboard reads the latest build. Workflow cards describe configured stages,
 
 The Docker image serves frontend assets. A complete hosted installation needs the Express API and a same-origin API proxy, along with authentication and rate limiting for public access.
 
+## Run locally
+
+Use Node.js 24 or newer.
+
+```sh
+npm ci
+npm start
+```
+
+Open http://localhost:5173. The labeled demo workspace works without Jenkins credentials. For live monitoring, copy `.env.example` to `.env`, configure backend Jenkins settings, and restart the app. Keep local secrets out of Git.
+
+```sh
+npm test
+npm run build
+```
+
+See [development and connection setup](docs/DEVELOPMENT.md) for API details, commands, Docker usage, and live Jenkins configuration.
+
+## Browse the implementation
+
+| Path | Purpose |
+| --- | --- |
+| [src/App.jsx](src/App.jsx) | Dashboard state, requests, polling, and dialogs |
+| [src/components](src/components) | Build preview, workflow cards, and connection setup |
+| [server.js](server.js) | Backend Jenkins adapter |
+| [tests](tests) | Frontend and API tests |
+| [Jenkinsfile](Jenkinsfile) | Test, build, package, and deployment simulation |
+| [GitHub Actions](.github/workflows/node-check.yml) | Automated test and build checks |
+| [Dockerfile](Dockerfile) | Multi-stage frontend container |
+
 ## Repository access
 
-This public repository contains documentation, screenshots, and an animated walkthrough. The application source and build outputs are excluded. Source access for technical interviews can be discussed directly with the author.
+This public repository includes the application source, tests, pipeline configuration, documentation, screenshots, and walkthrough. Generated builds, installed dependencies, and local environment secrets are excluded.
 
 Copyright © 2026 Rayaan Ansari. All rights reserved. No license is granted to reuse the materials or application code.
